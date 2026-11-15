@@ -5,15 +5,11 @@ const Logout = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        localStorage.removeItem('userToken');
+        localStorage.removeItem('token');
         navigate('/');
     }, [navigate]);
 
-    return (
-        <div style={{ textAlign: 'center', padding: '50px' }}>
-            <h2>Logging out...</h2>
-        </div>
-    );
+    return <div>Logging out...</div>;
 };
 
 export default Logout;
