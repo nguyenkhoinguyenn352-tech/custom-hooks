@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useUserContext } from '../hooks/contextHooks';
 
 const Logout = () => {
-    const navigate = useNavigate();
+    const { handleLogout } = useUserContext();
 
     useEffect(() => {
-        localStorage.removeItem('token');
-        navigate('/');
-    }, [navigate]);
+        handleLogout();
+    }, []);
 
     return <div>Logging out...</div>;
 };

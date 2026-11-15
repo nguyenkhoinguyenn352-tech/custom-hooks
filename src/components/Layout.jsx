@@ -1,18 +1,43 @@
+import { useEffect } from 'react';
 import { Link, Outlet } from 'react-router-dom';
+import { useUserContext } from '../hooks/contextHooks';
 
 const Layout = () => {
+    const { user, handleAutoLogin } = useUserContext();
+
+    useEffect(() => {
+        handleAutoLogin();
+    }, []);
+
     return (
         <div>
-
-            <nav style={{ display: 'flex', gap: '20px', padding: '15px', background: '#f0f0f0' }}>
-                <Link to="/">Home</Link>
-                <Link to="/login">Login</Link>
+            <nav>
+                <ul>
+                    <li>
+                        <Link to="/">Home</Link>
+                    </li>
+                    {user ? (
+                        <>
+                            <li>
+                                <Link to="/upload">Upload</Link>
+                            </li>
+                            <li>
+                                <Link to="/profile">Profile</Link>
+                            </li>
+                            <li>
+                                <Link to="/logout">Logout</Link>
+                            </li>
+                        </>
+                    ) : (
+                        <li>
+                            <Link to="/login">Login</Link>
+                        </li>
+                    )}
+                </ul>
             </nav>
-
-
-            <div style={{ padding: '20px' }}>
+            <main>
                 <Outlet />
-            </div>
+            </main>
         </div>
     );
 };
